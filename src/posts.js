@@ -15,3 +15,11 @@ export function readingTime(text) {
 // Links use "-" for spaces, as they did before
 export const toSlug = (name) => encodeURIComponent(name.replaceAll(" ", "-"));
 export const fromSlug = (slug) => slug.replaceAll("-", " ");
+
+const compare = {
+  new: (a, b) => b.date.localeCompare(a.date),
+  old: (a, b) => a.date.localeCompare(b.date),
+  title: (a, b) => a.title.localeCompare(b.title),
+};
+/** Dates are "2024-05-31", so comparing the texts is enough. An unknown order changes nothing. */
+export const sortPosts = (posts, order) => (Object.hasOwn(compare, order) ? posts.toSorted(compare[order]) : posts);

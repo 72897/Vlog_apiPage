@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
-import { fromSlug, readingTime, searchPosts, toSlug } from "./posts";
+import * as rules from "./posts";
+
+const { fromSlug, readingTime, searchPosts, toSlug } = rules;
 
 const posts = [
   { title: "AI trends", author: "Jane", category: "AI", tags: ["Neural Networks"], content: "New models" },
@@ -18,4 +20,13 @@ test("reading time is at least a minute", () => {
 test("names survive the trip through a link", () => {
   expect(fromSlug(decodeURIComponent(toSlug("Natural Language Processing")))).toBe("Natural Language Processing");
   expect(toSlug("C# / .NET")).toBe("C%23-%2F-.NET");
+});
+test("sorting returns a new list", () => {
+  const list = [{ title: "B", date: "2024-02-01" }, { title: "A", date: "2023-12-01" }, { title: "C", date: "2024-10-01" }];
+  const titles = (order) => rules.sortPosts(list, order).map((post) => post.title).join("");
+  expect(titles("new")).toBe("CBA");
+  expect(titles("old")).toBe("ABC");
+  expect(titles("title")).toBe("ABC");
+  expect(titles("toString")).toBe("BAC");
+  expect(list[0].title).toBe("B");
 });

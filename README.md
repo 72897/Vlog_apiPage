@@ -17,6 +17,7 @@ Blog lists with page numbers work for browsing but not for finding one article a
 
 - Pages, categories and tags with addresses that can be shared
 - Search over all posts
+- A page with all categories and tags, the most used first
 - Bookmarks and reading time
 - Related posts
 - Dark mode

@@ -23,3 +23,10 @@ const compare = {
 };
 /** Dates are "2024-05-31", so comparing the texts is enough. An unknown order changes nothing. */
 export const sortPosts = (posts, order) => (Object.hasOwn(compare, order) ? posts.toSorted(compare[order]) : posts);
+
+/** [{ name, count }] with the most used names first. "read" returns the names of one post. */
+export function countNames(posts, read) {
+  const counts = new Map();
+  for (const post of posts) for (const name of read(post)) counts.set(name, (counts.get(name) ?? 0) + 1);
+  return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}

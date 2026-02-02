@@ -30,3 +30,11 @@ test("sorting returns a new list", () => {
   expect(titles("toString")).toBe("BAC");
   expect(list[0].title).toBe("B");
 });
+test("names are counted and the most used comes first", () => {
+  const list = [{ tags: ["CSS", "Web"] }, { tags: ["Web"] }, { tags: ["AI"] }];
+  expect(rules.countNames(list, (post) => post.tags)).toEqual([
+    { name: "Web", count: 2 },
+    { name: "AI", count: 1 },
+    { name: "CSS", count: 1 },
+  ]);
+});

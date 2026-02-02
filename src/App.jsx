@@ -4,6 +4,7 @@ import BlogPage from "./Pages/BlogPage";
 import BookmarksPage from "./Pages/BookmarksPage";
 import PostsPage from "./Pages/PostsPage";
 import SearchPage from "./Pages/SearchPage";
+import TopicsPage from "./Pages/TopicsPage";
 
 export default function App() {
   return (
@@ -15,6 +16,7 @@ export default function App() {
         <Route path="/categories/:category" element={<PostsPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/bookmarks" element={<BookmarksPage />} />
+        <Route path="/topics" element={<TopicsPage />} />
         <Route
           path="*"
           element={

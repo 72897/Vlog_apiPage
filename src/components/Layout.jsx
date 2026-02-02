@@ -18,6 +18,7 @@ export default function Layout() {
       <header className="sticky top-0 z-10 border-b-2 border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900">
         <div className="max-w-[720px] w-11/12 mx-auto py-3 flex flex-wrap items-center gap-3">
           <Link to="/" className="font-bold text-2xl uppercase mr-auto">Kunal Blogs</Link>
+          <Link to="/topics" className="underline">Topics</Link>
           <Link to="/bookmarks" className="underline">Bookmarks ({bookmarks.length})</Link>
           <button onClick={toggleTheme} className="border border-gray-400 rounded-md px-3 py-1">
             {dark ? "Light mode" : "Dark mode"}

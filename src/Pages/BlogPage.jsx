@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useApp } from "../context/AppContext";
 import { getPost } from "../api";
 import useLoad from "../useLoad";
 import BlogDetails from "../components/BlogDetails";
@@ -9,6 +11,12 @@ const BlogPage = () => {
   const { blogId } = useParams();
   const navigate = useNavigate();
   const load = useLoad((signal) => getPost(blogId, signal), blogId);
+  const { markSeen } = useApp();
+  const openId = load.data?.blog?.id;
+
+  useEffect(() => {
+    if (openId) markSeen(openId);
+  }, [openId, markSeen]);
 
   return (
     <>

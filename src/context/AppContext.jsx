@@ -1,18 +1,19 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
 
 const AppContext = createContext(null);
 export const useApp = () => useContext(AppContext);
 
-function readBookmarks() {
+function readList(key) {
   try {
-    return JSON.parse(localStorage.getItem("bookmarks")) ?? [];
+    return JSON.parse(localStorage.getItem(key)) ?? [];
   } catch {
     return [];
   }
 }
 
 export default function AppContextProvider({ children }) {
-  const [bookmarks, setBookmarks] = useState(readBookmarks);
+  const [bookmarks, setBookmarks] = useState(() => readList("bookmarks"));
+  const [seen, setSeen] = useState(() => readList("seenPosts"));
   const [dark, setDark] = useState(() => {
     const saved = localStorage.getItem("theme");
     return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -21,6 +22,11 @@ export default function AppContextProvider({ children }) {
   useEffect(() => {
     localStorage.setItem("bookmarks", JSON.stringify(bookmarks));
   }, [bookmarks]);
+
+  useEffect(() => {
+    localStorage.setItem("seenPosts", JSON.stringify(seen));
+  }, [seen]);
+  const markSeen = useCallback((id) => setSeen((prev) => (prev.includes(id) ? prev : [id, ...prev].slice(0, 500))), []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -36,7 +42,7 @@ export default function AppContextProvider({ children }) {
     setBookmarks((prev) => (prev.some((p) => p.id === post.id) ? prev.filter((p) => p.id !== post.id) : [post, ...prev]));
 
   return (
-    <AppContext.Provider value={{ bookmarks, isBookmarked, toggleBookmark, dark, toggleTheme }}>
+    <AppContext.Provider value={{ bookmarks, isBookmarked, toggleBookmark, seen, markSeen, dark, toggleTheme }}>
       {children}
     </AppContext.Provider>
   );

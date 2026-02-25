@@ -8,7 +8,7 @@ const formatDate = (date) => {
 };
 
 const BlogDetails = ({ post }) => {
-  const { isBookmarked, toggleBookmark } = useApp();
+  const { isBookmarked, toggleBookmark, seen } = useApp();
   const saved = isBookmarked(post.id);
 
   return (
@@ -30,7 +30,7 @@ const BlogDetails = ({ post }) => {
         By <span className="italic">{post.author}</span> on{" "}
         <Link to={`/categories/${toSlug(post.category)}`} className="underline font-bold">{post.category}</Link>
       </p>
-      <p className="text-sm">{formatDate(post.date)}, {readingTime(post.content)}</p>
+      <p className="text-sm">{formatDate(post.date)}, {readingTime(post.content)}{seen.includes(post.id) && ", already read"}</p>
       <p>{post.content}</p>
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         {post.tags.map((tag) => (

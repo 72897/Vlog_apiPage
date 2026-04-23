@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import { readingTime, toSlug } from "../posts";
+import ShareButton from "./ShareButton";
 
 const formatDate = (date) => {
   const day = new Date(`${date}T00:00:00`);
@@ -32,6 +33,7 @@ const BlogDetails = ({ post }) => {
       </p>
       <p className="text-sm">{formatDate(post.date)}, {readingTime(post.content)}{seen.includes(post.id) && ", already read"}</p>
       <p>{post.content}</p>
+      <ShareButton post={post} />
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         {post.tags.map((tag) => (
           <Link key={tag} to={`/tags/${toSlug(tag)}`} className="text-xs font-semibold underline text-blue-700 dark:text-blue-300">

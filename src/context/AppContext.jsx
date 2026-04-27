@@ -32,6 +32,12 @@ export default function AppContextProvider({ children }) {
     document.documentElement.classList.toggle("dark", dark);
   }, [dark]);
 
+  const [size, setSize] = useState(() => localStorage.getItem("textSize") || "100%");
+  useEffect(() => {
+    document.documentElement.style.fontSize = size; // every size in the design is relative to this one
+    localStorage.setItem("textSize", size);
+  }, [size]);
+
   const toggleTheme = () => {
     localStorage.setItem("theme", dark ? "light" : "dark");
     setDark(!dark);
@@ -42,7 +48,7 @@ export default function AppContextProvider({ children }) {
     setBookmarks((prev) => (prev.some((p) => p.id === post.id) ? prev.filter((p) => p.id !== post.id) : [post, ...prev]));
 
   return (
-    <AppContext.Provider value={{ bookmarks, isBookmarked, toggleBookmark, seen, markSeen, dark, toggleTheme }}>
+    <AppContext.Provider value={{ bookmarks, isBookmarked, toggleBookmark, seen, markSeen, dark, toggleTheme, size, setSize }}>
       {children}
     </AppContext.Provider>
   );

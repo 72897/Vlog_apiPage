@@ -2,7 +2,7 @@ import { useNavigate, Link, Outlet, useSearchParams } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 
 export default function Layout() {
-  const { bookmarks, dark, toggleTheme } = useApp();
+  const { bookmarks, dark, toggleTheme, size, setSize } = useApp();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const query = params.get("q") ?? "";
@@ -23,6 +23,16 @@ export default function Layout() {
           <button onClick={toggleTheme} className="border border-gray-400 rounded-md px-3 py-1">
             {dark ? "Light mode" : "Dark mode"}
           </button>
+          <select
+            aria-label="Text size"
+            value={size}
+            onChange={(event) => setSize(event.target.value)}
+            className="border border-gray-400 rounded-md px-2 py-1 bg-white dark:bg-gray-900"
+          >
+            <option value="100%">Normal text</option>
+            <option value="115%">Large text</option>
+            <option value="130%">Very large text</option>
+          </select>
           <form onSubmit={submit} role="search" className="w-full flex gap-2">
             <input
               key={query}

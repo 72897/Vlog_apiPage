@@ -21,7 +21,7 @@ Blog lists with page numbers work for browsing but not for finding one article a
 - Bookmarks, reading time and a mark for posts you have read
 - Share button for every post
 - Related posts
-- Dark mode
+- Dark mode and three text sizes
 - A page for addresses that do not exist
 
 ## Built with

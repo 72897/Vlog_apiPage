@@ -38,3 +38,9 @@ test("names are counted and the most used comes first", () => {
     { name: "CSS", count: 1 },
   ]);
 });
+test("page numbers leave out what is far away", () => {
+  expect(rules.pageNumbers(1, 3)).toEqual([1, 2, 3]);
+  expect(rules.pageNumbers(5, 20)).toEqual([1, 0, 4, 5, 6, 0, 20]);
+  expect(rules.pageNumbers(4, 7)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  expect(rules.pageNumbers(20, 20)).toEqual([1, 0, 19, 20]);
+});

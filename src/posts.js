@@ -30,3 +30,10 @@ export function countNames(posts, read) {
   for (const post of posts) for (const name of read(post)) counts.set(name, (counts.get(name) ?? 0) + 1);
   return [...counts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
+
+/** 1 … 4 5 6 … 20. A 0 stands for a gap. */
+export function pageNumbers(page, total) {
+  const wanted = [1, page - 1, page, page + 1, total].filter((n) => n >= 1 && n <= total);
+  const pages = [...new Set(wanted)].sort((a, b) => a - b);
+  return pages.flatMap((n, i) => (i && n - pages[i - 1] === 2 ? [n - 1, n] : i && n - pages[i - 1] > 2 ? [0, n] : [n]));
+}

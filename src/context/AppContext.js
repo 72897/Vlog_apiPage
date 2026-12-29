@@ -16,17 +16,16 @@ export default function AppContextProvider({ children }) {
     setLoading(true);
     let url = `${baseUrl}?page=${page}`;
     if (tag) {
-      url += `&tag=${tag}`;
+      url += `&tag=${encodeURIComponent(tag)}`;
     }
     if (category) {
-      url += `&category=${category}`;
+      url += `&category=${encodeURIComponent(category)}`;
     }
     try {
       const res = await fetch(url);
       const data = await res.json();
       if (!data.posts || data.posts.length === 0)
         throw new Error("Something Went Wrong");
-      console.log("Api Response", data);
       setPage(data.page);
       setPosts(data.posts);
       setTotalPages(data.totalPages);

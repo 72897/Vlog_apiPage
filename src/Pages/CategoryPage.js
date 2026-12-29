@@ -6,7 +6,9 @@ import Header from "../components/Header";
 const CategoryPage = () => {
   const location = useLocation();
   const navigation = useNavigate();
-  const category = location.pathname.split("/").at(-1);
+  const category = decodeURIComponent(
+    location.pathname.split("/").at(-1)
+  ).replaceAll("-", " ");
   return (
     <div className="max-w-[620px] w-11/12 py-3 flex flex-col gap-y-7 my-[70px]">
       <Header />

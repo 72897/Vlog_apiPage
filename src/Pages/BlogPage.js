@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 import Header from "../components/Header";
 import BlogDetails from "../components/BlogDetails";
-import { baseUrl } from "../baseUrl";
 
 const BlogPage = () => {
   const [blog, setBlog] = useState(null);
@@ -19,9 +18,10 @@ const BlogPage = () => {
     let url = `${newBaseUrl}get-blog?blogId=${blogId}`;
     try {
       const res = await fetch(url);
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       const data = await res.json();
       setBlog(data.blog);
-      setRelatedblog(data.relatedBlogs);
+      setRelatedblog(data.relatedBlogs ?? []);
     } catch (err) {
       console.log(err);
       setBlog(null);
@@ -53,7 +53,7 @@ const BlogPage = () => {
         ) : blog ? (
           <div>
             <BlogDetails post={blog} />
-            <h2 className="font-bold text-[20px]"> Releated Blogs</h2>
+            <h2 className="font-bold text-[20px]"> Related Blogs</h2>
             {relatedblog.map((post) => (
               <div key={post.id}>
                 <BlogDetails post={post} />

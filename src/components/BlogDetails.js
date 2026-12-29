@@ -9,7 +9,7 @@ const BlogDetails = ({ post }) => {
       </NavLink>
       <p className="text-[14px]">
         By
-        <span className="italic"> {post.author}</span>
+        <span className="italic"> {post.author}</span>{" "}
         on{" "}
         <NavLink to={`/categories/${post.category.replaceAll(" ", "-")}`}>
           <span className="underline font-bold">{post.category}</span>

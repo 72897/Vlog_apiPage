@@ -7,7 +7,9 @@ import Pagination from "../components/Pagination";
 const TagPage = () => {
   const navigation = useNavigate();
   const location = useLocation();
-  const tag = location.pathname.split("/").at(-1);
+  const tag = decodeURIComponent(
+    location.pathname.split("/").at(-1)
+  ).replaceAll("-", " ");
 
   return (
     <div className="max-w-[620px] w-11/12 py-3 flex flex-col gap-y-7 my-[70px]">

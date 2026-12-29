@@ -9,7 +9,7 @@ import { Routes, Route, useSearchParams, useLocation } from "react-router-dom";
 
 export default function App() {
   const { fetchBlogPosts } = useContext(AppContext);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
   const location = useLocation();
 
   useEffect(() => {
@@ -20,10 +20,14 @@ export default function App() {
     const page = searchParams.get("page") ?? 1;
     if (location.pathname.includes("tags")) {
       // Tag Page
-      const tag = location.pathname.split("/").at(-1).replaceAll("-", " ");
+      const tag = decodeURIComponent(
+        location.pathname.split("/").at(-1)
+      ).replaceAll("-", " ");
       fetchBlogPosts(Number(page), tag);
     } else if (location.pathname.includes("categories")) {
-      const category = location.pathname.split("/").at(-1).replaceAll("-", " ");
+      const category = decodeURIComponent(
+        location.pathname.split("/").at(-1)
+      ).replaceAll("-", " ");
       fetchBlogPosts(Number(page), null, category);
     } else {
       fetchBlogPosts(Number(page));

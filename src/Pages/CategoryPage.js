@@ -15,7 +15,7 @@ const CategoryPage = () => {
       <div>
         <div>
           <button
-            className=" fixed border-2 border-gray-300 py-1 px-4 rounded-md left-[450px]"
+            className="border-2 border-gray-300 py-1 px-4 rounded-md mb-4"
             onClick={() => navigation(-1)}
           >
             Back
